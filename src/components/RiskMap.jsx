@@ -45,7 +45,7 @@ export default function RiskMap({ zones }) {
           className="h-full w-full"
           attributionControl={false}
         >
-          <TileLayer url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png" />
+          <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
           <MapController center={center} zoom={zoom} />
           {zones?.map((zone) => (
             <Circle
@@ -60,9 +60,12 @@ export default function RiskMap({ zones }) {
               }}
             >
               <Popup>
-                <div className="text-sm">
-                  <p className="font-semibold">{zone.name}</p>
-                  <p>Risk Level: {zone.risk}%</p>
+                <div className="text-xs text-slate-800 font-semibold p-0.5">
+                  <p className="font-bold border-b border-gray-100 pb-1 mb-1 text-gray-900">{zone.name}</p>
+                  <p className="flex items-center gap-1.5">
+                    <span>Risk Level:</span>
+                    <span className="font-bold text-sm" style={{ color: getZoneColor(zone.risk) }}>{zone.risk}%</span>
+                  </p>
                 </div>
               </Popup>
             </Circle>
@@ -70,13 +73,13 @@ export default function RiskMap({ zones }) {
         </MapContainer>
 
         {/* Legend */}
-        <div className="absolute bottom-4 right-4 z-[1000] bg-white/90 backdrop-blur-sm rounded-lg p-3 shadow-lg border border-gray-100">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-2">Risk Gradient</p>
+        <div className="absolute bottom-4 right-4 z-[1000] bg-[#0f172a]/95 backdrop-blur-md rounded-xl p-3.5 shadow-2xl border border-[#1e293b]/70">
+          <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-2">Risk Gradient</p>
           <div className="flex flex-col gap-1.5">
             {legend.map((item) => (
               <div key={item.label} className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                <span className="text-[11px] text-gray-600">{item.label}</span>
+                <div className="w-2.5 h-2.5 rounded-full shadow-sm" style={{ backgroundColor: item.color }} />
+                <span className="text-[10px] font-medium text-slate-300">{item.label}</span>
               </div>
             ))}
           </div>

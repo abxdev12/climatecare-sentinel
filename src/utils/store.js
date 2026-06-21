@@ -9,6 +9,10 @@ const useStore = create((set, get) => ({
     set({ location: loc });
   },
 
+  /* Sidebar collapse state */
+  sidebarCollapsed: false,
+  toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
+
   /* Data state */
   isLoading: false,
   error: null,

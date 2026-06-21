@@ -41,14 +41,14 @@ export default function Analytics() {
 
   if (!location && !summaryData && !isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-[#070b19] text-slate-200">
         <Header />
-        <div className="flex flex-col items-center justify-center py-24 px-4">
-          <MapPin className="w-12 h-12 text-gray-300 mb-4" />
-          <p className="text-sm font-semibold text-gray-500">No location set</p>
-          <p className="text-xs text-gray-400 mt-1 text-center">
+        <div className="flex flex-col items-center justify-center py-24 px-4 bg-[#0f172a]/20 border border-[#1e293b]/50 rounded-2xl max-w-md mx-auto mt-12">
+          <MapPin className="w-12 h-12 text-slate-600 mb-4 animate-bounce" />
+          <p className="text-sm font-semibold text-slate-300">No location set</p>
+          <p className="text-xs text-slate-400 mt-1 text-center">
             Go to{' '}
-            <Link to="/" className="text-cyan-600 hover:text-cyan-700 font-medium underline">
+            <Link to="/" className="text-cyan-400 hover:text-cyan-300 font-semibold underline">
               Overview
             </Link>{' '}
             to enter a city first.
@@ -61,7 +61,7 @@ export default function Analytics() {
   /* City not found — show 404 */
   if (location && error?.includes?.('not found') && !summaryData) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-[#070b19]">
         <Header />
         <CityNotFound city={location} />
       </div>
@@ -71,14 +71,14 @@ export default function Analytics() {
   const hasData = !!zoneRisks;
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#070b19] text-slate-200 pb-12">
       <Header />
       <main className="p-3 sm:p-6">
         {/* Tab navigation — scrollable on mobile */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center gap-1 p-1.5 bg-white rounded-xl border border-gray-100 shadow-sm mb-5 overflow-x-auto scrollbar-thin"
+          className="flex items-center gap-1 p-1.5 bg-[#0f172a]/60 backdrop-blur-md rounded-xl border border-[#1e293b]/50 shadow-lg mb-5 overflow-x-auto scrollbar-thin"
         >
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -87,10 +87,10 @@ export default function Analytics() {
               <button
                 key={tab.id}
                 onClick={() => setTab(tab.id)}
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
                   isActive
-                    ? 'bg-navy-500 text-white shadow-sm'
-                    : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                    ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.25)]'
+                    : 'text-slate-400 hover:text-white hover:bg-slate-800/40'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -101,9 +101,9 @@ export default function Analytics() {
         </motion.div>
 
         {!hasData && isLoading && (
-          <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 text-gray-400 animate-spin mb-3" />
-            <p className="text-sm text-gray-400">Loading data from free APIs...</p>
+          <div className="flex flex-col items-center justify-center py-20 bg-[#0f172a]/20 rounded-2xl border border-[#1e293b]/50 max-w-sm mx-auto">
+            <Loader2 className="w-8 h-8 text-cyan-400 animate-spin mb-3" />
+            <p className="text-sm text-slate-400 font-medium">Loading data from free APIs...</p>
           </div>
         )}
 

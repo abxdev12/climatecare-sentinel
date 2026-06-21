@@ -85,11 +85,7 @@ function aqiRisk(eaqi) {
  */
 export function deriveDashboardData(geo, weather, air) {
   const temp = weather.current?.temperature_2m ?? 25;
-  const humidity = weather.current?.relative_humidity_2m ?? 50;
-  const feelsLike = weather.current?.apparent_temperature ?? temp;
   const eaqi = air.current?.european_aqi ?? 30;
-  const pm25 = air.current?.pm2_5 ?? 10;
-  const pm10 = air.current?.pm10 ?? 20;
   const ozone = air.current?.ozone ?? 60;
   const usAqi = air.current?.us_aqi ?? 40;
 
@@ -135,7 +131,7 @@ export function deriveDashboardData(geo, weather, air) {
   const icu = summaryData.icuStrain.value;
   if (icu >= 65) alerts.push({ id: id++, type: 'Hospital Load', message: `ICU beds at ${icu}% utilization. Hospital strain threshold approaching.`, time: '1 hour ago', severity: 'critical' });
   if (hourlyPrecip[0] > 60) alerts.push({ id: id++, type: 'Hospital Load', message: `Heavy rain expected — flood-related injuries may increase ER load.`, time: '2 hours ago', severity: 'info' });
-  if (alerts.length < 3) alerts.push({ id: id++, type: 'Heatwave', message: `Night temperatures not dropping below 25°C. Vulnerable populations at risk.`, time: '3 hours ago', severity: 'info' });
+  if (alerts.length < 3) alerts.push({ id: id, type: 'Heatwave', message: `Night temperatures not dropping below 25°C. Vulnerable populations at risk.`, time: '3 hours ago', severity: 'info' });
 
   /* Health risks */
   const heatVal = Math.round(hr);

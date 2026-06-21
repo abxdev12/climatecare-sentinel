@@ -12,24 +12,24 @@ export function formatNumber(num) {
  */
 export function getSeverityColor(value, type = 'risk') {
   if (type === 'aqi') {
-    if (value <= 50) return 'text-green-500';
-    if (value <= 100) return 'text-yellow-500';
-    if (value <= 150) return 'text-orange-500';
-    return 'text-red-500';
+    if (value <= 50) return 'text-emerald-400';
+    if (value <= 100) return 'text-amber-400';
+    if (value <= 150) return 'text-orange-400';
+    return 'text-rose-400';
   }
   // risk-based
-  if (value <= 33) return 'text-green-500';
-  if (value <= 66) return 'text-yellow-500';
-  return 'text-red-500';
+  if (value <= 33) return 'text-emerald-400';
+  if (value <= 66) return 'text-amber-400';
+  return 'text-rose-400';
 }
 
 /**
  * Get severity background color for badges.
  */
 export function getSeverityBg(value) {
-  if (value <= 33) return 'bg-green-100 text-green-700';
-  if (value <= 66) return 'bg-yellow-100 text-yellow-700';
-  return 'bg-red-100 text-red-700';
+  if (value <= 33) return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+  if (value <= 66) return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
+  return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
 }
 
 /**
@@ -37,10 +37,10 @@ export function getSeverityBg(value) {
  */
 export function getAlertStyle(severity) {
   switch (severity) {
-    case 'critical': return 'border-l-4 border-red-500 bg-red-50';
-    case 'warning': return 'border-l-4 border-orange-500 bg-orange-50';
-    case 'info': return 'border-l-4 border-cyan-500 bg-cyan-50';
-    default: return 'border-l-4 border-gray-400 bg-gray-50';
+    case 'critical': return 'border-l-4 border-rose-500 bg-rose-950/20 text-rose-200';
+    case 'warning': return 'border-l-4 border-amber-500 bg-amber-950/20 text-amber-200';
+    case 'info': return 'border-l-4 border-cyan-500 bg-cyan-950/20 text-cyan-200';
+    default: return 'border-l-4 border-slate-500 bg-slate-900/30 text-slate-300';
   }
 }
 
@@ -49,10 +49,10 @@ export function getAlertStyle(severity) {
  */
 export function getAlertColor(severity) {
   switch (severity) {
-    case 'critical': return 'text-red-500';
-    case 'warning': return 'text-orange-500';
-    case 'info': return 'text-cyan-500';
-    default: return 'text-gray-400';
+    case 'critical': return 'text-rose-400';
+    case 'warning': return 'text-amber-400';
+    case 'info': return 'text-cyan-400';
+    default: return 'text-slate-400';
   }
 }
 
@@ -60,8 +60,8 @@ export function getAlertColor(severity) {
  * Get risk level color for map zones.
  */
 export function getZoneColor(risk) {
-  if (risk <= 33) return '#22c55e';
-  if (risk <= 50) return '#eab308';
-  if (risk <= 66) return '#f97316';
-  return '#ef4444';
+  if (risk <= 33) return '#10b981'; // emerald-500
+  if (risk <= 50) return '#f59e0b'; // amber-500
+  if (risk <= 66) return '#f97316'; // orange-500
+  return '#f43f5e'; // rose-500
 }

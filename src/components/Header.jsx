@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Search, Loader2 } from 'lucide-react';
 import useStore from '../utils/store';
 
 export default function Header() {
-  const [dateStr, setDateStr] = useState('');
   const [searchInput, setSearchInput] = useState('');
   const location = useStore((s) => s.location);
   const isLoading = useStore((s) => s.isLoading);
@@ -12,17 +11,12 @@ export default function Header() {
   const setLocation = useStore((s) => s.setLocation);
   const fetchAllData = useStore((s) => s.fetchAllData);
 
-  useEffect(() => {
-    const now = new Date();
-    setDateStr(
-      now.toLocaleDateString('en-US', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
-    );
-  }, []);
+  const dateStr = new Date().toLocaleDateString('en-US', {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -39,23 +33,23 @@ export default function Header() {
     <motion.header
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      className="h-16 flex items-center justify-between px-4 sm:px-6 bg-white border-b border-gray-100 gap-4"
+      className="h-16 flex items-center justify-between px-4 sm:px-6 bg-[#070b19]/80 backdrop-blur-md border-b border-[#1e293b]/40 gap-4 sticky top-0 z-40"
     >
       {/* Left: title + date + current location */}
       <div className="flex-1 min-w-0">
-        <h2 className="text-sm sm:text-base font-semibold text-gray-900 truncate">
+        <h2 className="text-sm sm:text-base font-bold text-white tracking-tight truncate">
           ClimateCare Sentinel
         </h2>
         <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
-          <span className="text-[10px] sm:text-xs text-gray-400 hidden sm:inline">{dateStr}</span>
-          <span className="text-gray-200 hidden sm:inline">•</span>
-          <MapPin className="w-3 h-3 text-gray-400 shrink-0" />
-          <span className="text-[11px] sm:text-xs text-gray-500 font-medium truncate max-w-[100px] sm:max-w-[180px]">
+          <span className="text-[10px] sm:text-xs text-slate-400 hidden sm:inline">{dateStr}</span>
+          <span className="text-[#1e293b] hidden sm:inline">•</span>
+          <MapPin className="w-3 h-3 text-cyan-400 shrink-0" />
+          <span className="text-[11px] sm:text-xs text-slate-200 font-semibold truncate max-w-[100px] sm:max-w-[180px]">
             {location}
           </span>
-          <span className="text-gray-200">•</span>
-          <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-gray-400">
-            Open Data
+          <span className="text-[#1e293b]">•</span>
+          <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-cyan-500/80">
+            Live Sentinel Feed
           </span>
         </div>
       </div>
@@ -63,21 +57,21 @@ export default function Header() {
       {/* Right: location search bar */}
       <form onSubmit={handleSearch} className="flex items-center gap-1.5 shrink-0">
         <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Change city..."
-            className="w-28 sm:w-44 pl-8 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-gray-50
-                       focus:outline-none focus:ring-1 focus:ring-cyan-400 focus:border-cyan-400
-                       placeholder:text-gray-300 transition-all"
+            placeholder="Search city..."
+            className="w-28 sm:w-44 pl-8 pr-3 py-1.5 text-xs border border-[#1e293b] rounded-lg bg-[#0f172a]/80 text-white
+                       focus:outline-none focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500
+                       placeholder:text-slate-500 transition-all"
           />
         </div>
         <button
           type="submit"
           disabled={!searchInput.trim() || isLoading}
-          className="p-1.5 rounded-lg bg-navy-500 text-white hover:bg-navy-600 transition-colors
+          className="p-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:from-cyan-500 hover:to-blue-500 transition-all
                      disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {isLoading ? (

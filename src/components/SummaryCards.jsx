@@ -18,10 +18,34 @@ const cardConfig = {
 };
 
 const severityColors = {
-  green: { bg: 'bg-green-50', border: 'border-green-200', text: 'text-green-600', dot: 'bg-green-500' },
-  yellow: { bg: 'bg-yellow-50', border: 'border-yellow-200', text: 'text-yellow-600', dot: 'bg-yellow-500' },
-  orange: { bg: 'bg-orange-50', border: 'border-orange-200', text: 'text-orange-600', dot: 'bg-orange-500' },
-  red: { bg: 'bg-red-50', border: 'border-red-200', text: 'text-red-600', dot: 'bg-red-500' },
+  green: {
+    bg: 'bg-emerald-950/10 hover:bg-emerald-950/20',
+    border: 'border-emerald-500/20 hover:border-emerald-500/40 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]',
+    text: 'text-emerald-400',
+    dot: 'bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.6)]',
+    iconBg: 'bg-emerald-500/10 border border-emerald-500/20',
+  },
+  yellow: {
+    bg: 'bg-amber-950/10 hover:bg-amber-950/20',
+    border: 'border-amber-500/20 hover:border-amber-500/40 hover:shadow-[0_0_20px_rgba(245,158,11,0.1)]',
+    text: 'text-amber-400',
+    dot: 'bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.6)]',
+    iconBg: 'bg-amber-500/10 border border-amber-500/20',
+  },
+  orange: {
+    bg: 'bg-orange-950/10 hover:bg-orange-950/20',
+    border: 'border-orange-500/20 hover:border-orange-500/40 hover:shadow-[0_0_20px_rgba(249,115,22,0.1)]',
+    text: 'text-orange-400',
+    dot: 'bg-orange-400 shadow-[0_0_8px_rgba(249,115,22,0.6)]',
+    iconBg: 'bg-orange-500/10 border border-orange-500/20',
+  },
+  red: {
+    bg: 'bg-rose-950/10 hover:bg-rose-950/20',
+    border: 'border-rose-500/20 hover:border-rose-500/40 hover:shadow-[0_0_20px_rgba(244,63,94,0.1)]',
+    text: 'text-rose-400',
+    dot: 'bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.6)]',
+    iconBg: 'bg-rose-500/10 border border-rose-500/20',
+  },
 };
 
 function Card({ id, data }) {
@@ -42,12 +66,12 @@ function Card({ id, data }) {
       className={`card card-glow p-5 ${colors.bg} ${colors.border}`}
     >
       <div className="flex items-start justify-between mb-3">
-        <div className={`p-2 rounded-lg ${colors.bg}`}>
+        <div className={`p-2 rounded-lg ${colors.iconBg}`}>
           <Icon className={`w-5 h-5 ${colors.text}`} />
         </div>
         <span
-          className={`flex items-center gap-1 text-xs font-medium ${
-            data.trend >= 0 ? 'text-red-500' : 'text-green-500'
+          className={`flex items-center gap-1 text-xs font-semibold ${
+            data.trend >= 0 ? 'text-rose-400' : 'text-emerald-400'
           }`}
         >
           {data.trend >= 0 ? (
@@ -58,11 +82,11 @@ function Card({ id, data }) {
           {Math.abs(data.trend)}%
         </span>
       </div>
-      <p className="text-3xl font-bold text-gray-900 mb-1">{displayValue}</p>
-      <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">{config.label}</p>
-      <div className="flex items-center gap-2 mt-2">
+      <p className="text-3xl font-extrabold text-white mb-1 tracking-tight">{displayValue}</p>
+      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{config.label}</p>
+      <div className="flex items-center gap-2 mt-2.5">
         <span className={`w-2 h-2 rounded-full ${colors.dot}`} />
-        <span className={`text-xs font-semibold ${colors.text}`}>{data.label}</span>
+        <span className={`text-xs font-bold uppercase tracking-wider ${colors.text}`}>{data.label}</span>
       </div>
     </motion.div>
   );

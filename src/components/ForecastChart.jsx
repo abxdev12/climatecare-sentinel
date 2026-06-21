@@ -14,13 +14,13 @@ import {
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload) return null;
   return (
-    <div className="bg-white/95 backdrop-blur-sm rounded-lg shadow-lg border border-gray-100 p-3">
-      <p className="text-xs font-semibold text-gray-500 mb-2">{label}</p>
+    <div className="bg-[#0f172a]/95 backdrop-blur-sm rounded-xl shadow-2xl border border-[#1e293b] p-3 text-slate-200">
+      <p className="text-xs font-semibold text-slate-400 mb-2">{label}</p>
       {payload.map((entry) => (
         <p key={entry.name} className="text-xs flex items-center gap-2">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: entry.color }} />
-          <span className="text-gray-600">{entry.name}: </span>
-          <span className="font-bold text-gray-900">
+          <span className="text-slate-400">{entry.name}: </span>
+          <span className="font-bold text-white">
             {entry.name === 'ER Visits' ? entry.value.toLocaleString() : entry.value + '%'}
           </span>
         </p>
@@ -43,13 +43,13 @@ export default function ForecastChart({ data }) {
       <div className="flex items-start sm:items-center justify-between gap-2 mb-4">
         <div className="min-w-0">
           <h3 className="section-title mb-1">Hospital Load Forecast</h3>
-          <p className="text-xs text-gray-400">72-hour prediction</p>
+          <p className="text-xs text-slate-400">72-hour prediction</p>
         </div>
         {hasHighStrain && (
           <motion.span
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            className="badge bg-red-100 text-red-600 shrink-0"
+            className="badge bg-rose-500/10 text-rose-400 border border-rose-500/20 shrink-0 animate-pulse"
           >
             ⚠ High Strain
           </motion.span>
@@ -58,16 +58,16 @@ export default function ForecastChart({ data }) {
       <div className="h-[220px] sm:h-[280px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" opacity={0.5} />
             <XAxis
               dataKey="hour"
-              tick={{ fontSize: 11, fill: '#9ca3af' }}
-              axisLine={{ stroke: '#e5e7eb' }}
+              tick={{ fontSize: 11, fill: '#64748b' }}
+              axisLine={{ stroke: '#1e293b' }}
               tickLine={false}
             />
             <YAxis
               yAxisId="left"
-              tick={{ fontSize: 11, fill: '#9ca3af' }}
+              tick={{ fontSize: 11, fill: '#64748b' }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => v.toLocaleString()}
@@ -75,7 +75,7 @@ export default function ForecastChart({ data }) {
             <YAxis
               yAxisId="right"
               orientation="right"
-              tick={{ fontSize: 11, fill: '#9ca3af' }}
+              tick={{ fontSize: 11, fill: '#64748b' }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => v + '%'}
@@ -90,14 +90,14 @@ export default function ForecastChart({ data }) {
             <ReferenceLine
               y={65}
               yAxisId="right"
-              stroke="#ef4444"
+              stroke="#f43f5e"
               strokeDasharray="4 4"
               strokeWidth={1.5}
               label={{
                 value: 'ICU Threshold',
                 position: 'right',
                 fontSize: 10,
-                fill: '#ef4444',
+                fill: '#f43f5e',
               }}
             />
             <Line
@@ -123,19 +123,19 @@ export default function ForecastChart({ data }) {
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-gray-100">
+      <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-[#1e293b]/50">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-orange-500 shrink-0" />
-            <span className="text-xs text-gray-500">ER Visits</span>
+            <span className="text-xs text-slate-400">ER Visits</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-500 shrink-0" />
-            <span className="text-xs text-gray-500">ICU Occupancy</span>
+            <span className="text-xs text-slate-400">ICU Occupancy</span>
           </div>
         </div>
-        <span className="text-xs text-gray-400">
-          Current ICU: <span className="font-bold text-gray-700">{lastIcu}%</span>
+        <span className="text-xs text-slate-400">
+          Current ICU: <span className="font-bold text-slate-200">{lastIcu}%</span>
         </span>
       </div>
     </motion.div>

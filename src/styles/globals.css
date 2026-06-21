@@ -6,33 +6,33 @@
 
 @layer base {
   body {
-    @apply bg-white text-gray-900 font-sans antialiased;
+    @apply bg-[#070b19] text-[#e2e8f0] font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200;
   }
 
   ::-webkit-scrollbar {
-    @apply w-1.5;
+    @apply w-1.5 h-1.5;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-transparent;
+    @apply bg-[#070b19];
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-gray-300 rounded-full;
+    @apply bg-[#1e293b] rounded-full;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-gray-400;
+    @apply bg-cyan-950 border border-cyan-800/30;
   }
 }
 
 @layer components {
   .card {
-    @apply bg-white rounded-xl border border-gray-100 shadow-sm transition-all duration-300 cursor-pointer;
+    @apply bg-[#0f172a]/60 rounded-xl border border-[#1e293b]/50 shadow-[0_4px_24px_rgba(0,0,0,0.3)] backdrop-blur-md transition-all duration-300 text-gray-200;
   }
 
   .card:hover {
-    @apply shadow-md border-gray-200;
+    @apply border-cyan-500/30 shadow-[0_0_24px_rgba(6,182,212,0.12)] translate-y-[-2px];
   }
 
   .card-glow {
@@ -41,8 +41,8 @@
 
   .card-glow::before {
     content: '';
-    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
-    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(6, 182, 212, 0.06), transparent 40%);
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none;
+    background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(6, 182, 212, 0.08), transparent 40%);
   }
 
   .card-glow:hover::before {
@@ -50,34 +50,34 @@
   }
 
   .btn-primary {
-    @apply px-4 py-2 bg-navy-500 text-white rounded-lg font-medium text-sm
-           transition-all duration-200 hover:bg-navy-600 active:scale-[0.98];
+    @apply px-4 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-lg font-medium text-sm
+           transition-all duration-200 hover:from-cyan-500 hover:to-blue-500 hover:shadow-[0_0_15px_rgba(6,182,212,0.4)] active:scale-[0.98];
   }
 
   .btn-accent {
-    @apply px-4 py-2 bg-accent-cyan text-white rounded-lg font-medium text-sm
-           transition-all duration-200 hover:bg-accent-cyan/90 active:scale-[0.98];
+    @apply px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg font-medium text-sm
+           transition-all duration-200 hover:from-teal-400 hover:to-cyan-400 hover:shadow-[0_0_15px_rgba(20,184,166,0.4)] active:scale-[0.98];
   }
 
   .nav-link {
     @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium
-           transition-all duration-200 text-gray-400 hover:text-white hover:bg-white/5;
+           transition-all duration-200 text-slate-400 hover:text-white hover:bg-white/5;
   }
 
   .nav-link.active {
-    @apply text-white bg-white/10 border-l-2 border-accent-cyan;
+    @apply text-white bg-gradient-to-r from-cyan-950/40 to-blue-950/20 border-l-2 border-cyan-400 shadow-[inset_1px_0_0_0_rgba(6,182,212,0.2)];
   }
 
   .stat-value {
-    @apply text-2xl font-bold tracking-tight;
+    @apply text-2xl font-bold tracking-tight text-white;
   }
 
   .stat-label {
-    @apply text-xs font-medium uppercase tracking-wider text-gray-500;
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-400;
   }
 
   .section-title {
-    @apply text-xs font-bold uppercase tracking-[0.15em] text-gray-400 mb-4;
+    @apply text-xs font-bold uppercase tracking-[0.15em] text-slate-400 mb-4;
   }
 
   .badge {
@@ -85,7 +85,7 @@
   }
 
   .skeleton {
-    @apply animate-pulse bg-gray-200 rounded;
+    @apply animate-pulse bg-slate-800 rounded;
   }
 }
 

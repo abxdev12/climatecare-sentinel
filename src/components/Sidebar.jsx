@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Sun,
@@ -12,6 +12,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { useState } from 'react';
+import useStore from '../utils/store';
 
 const navSections = [
   {
@@ -35,10 +36,13 @@ const navSections = [
 ];
 
 export default function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false);
+  const collapsed = useStore((s) => s.sidebarCollapsed);
+  const toggleCollapsed = useStore((s) => s.toggleSidebar);
+  
   const [expandedSections, setExpandedSections] = useState(
     Object.fromEntries(navSections.map((_, i) => [i, true]))
   );
+  const location = useLocation();
 
   const toggleSection = (idx) => {
     setExpandedSections((prev) => ({ ...prev, [idx]: !prev[idx] }));
@@ -47,11 +51,11 @@ export default function Sidebar() {
   return (
     <motion.aside
       animate={{ width: collapsed ? 72 : 260 }}
-      className="h-screen bg-navy-500 flex flex-col fixed left-0 top-0 z-50 overflow-hidden"
+      className="h-screen bg-[#070b19] border-r border-[#1e293b]/40 flex flex-col fixed left-0 top-0 z-50 overflow-hidden"
     >
       {/* Brand */}
-      <div className="flex items-center gap-3 px-5 h-16 border-b border-white/10 shrink-0">
-        <div className="w-8 h-8 rounded-lg bg-accent-cyan/20 flex items-center justify-center">
+      <div className="flex items-center gap-3 px-5 h-16 border-b border-[#1e293b]/40 shrink-0">
+        <div className="w-8 h-8 rounded-lg bg-accent-cyan/10 border border-accent-cyan/30 flex items-center justify-center">
           <Activity className="w-4 h-4 text-accent-cyan" />
         </div>
         {!collapsed && (
@@ -88,21 +92,29 @@ export default function Sidebar() {
             )}
             {expandedSections[idx] && (
               <div className="space-y-0.5 mt-1">
-                {section.items.map((item) => (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    className={({ isActive }) =>
-                      `nav-link group ${isActive ? 'active' : ''} ${collapsed ? 'justify-center px-2' : ''}`
-                    }
-                    title={collapsed ? item.label : undefined}
-                  >
-                    <item.icon className="w-4 h-4 shrink-0" />
-                    {!collapsed && (
-                      <span className="truncate">{item.label}</span>
-                    )}
-                  </NavLink>
-                ))}
+                {section.items.map((item) => {
+                  const query = item.path.includes('?') ? item.path.substring(item.path.indexOf('?')) : '';
+                  const isActive = item.path === '/'
+                    ? location.pathname === '/'
+                    : location.pathname === '/analytics' && (
+                        location.search === query || 
+                        (location.search === '' && query === '?tab=weather')
+                      );
+
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      className={`nav-link group ${isActive ? 'active' : ''} ${collapsed ? 'justify-center px-2' : ''}`}
+                      title={collapsed ? item.label : undefined}
+                    >
+                      <item.icon className="w-4 h-4 shrink-0" />
+                      {!collapsed && (
+                        <span className="truncate">{item.label}</span>
+                      )}
+                    </NavLink>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -111,8 +123,8 @@ export default function Sidebar() {
 
       {/* Collapse toggle */}
       <button
-        onClick={() => setCollapsed(!collapsed)}
-        className="shrink-0 h-12 border-t border-white/10 flex items-center justify-center text-gray-500 hover:text-white transition-colors"
+        onClick={toggleCollapsed}
+        className="shrink-0 h-12 border-t border-[#1e293b]/40 flex items-center justify-center text-slate-500 hover:text-white hover:bg-slate-800/10 transition-colors cursor-pointer"
       >
         <ChevronDown
           className={`w-4 h-4 transition-transform ${collapsed ? '-rotate-90' : 'rotate-90'}`}

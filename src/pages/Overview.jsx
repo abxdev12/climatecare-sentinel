@@ -53,10 +53,10 @@ export default function Overview() {
     if (!summaryData && !isLoading) {
       fetchAllData();
     }
-  }, []);
+  }, [summaryData, isLoading, fetchAllData]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[#070b19] text-slate-100 pb-12">
       <Header />
       {isLoading && !summaryData && <LoadingSkeleton />}
 
@@ -66,10 +66,10 @@ export default function Overview() {
 
       {error && !error.includes('not found') && !isLoading && !summaryData && (
         <main className="p-6">
-          <div className="flex flex-col items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 text-red-400 mb-4" />
-            <p className="text-sm font-semibold text-red-600">Failed to load data</p>
-            <p className="text-xs text-red-400 mt-1 text-center max-w-md">{error}</p>
+          <div className="flex flex-col items-center justify-center py-20 bg-[#0f172a]/30 rounded-2xl border border-rose-500/10 max-w-lg mx-auto">
+            <Loader2 className="w-8 h-8 text-rose-400 mb-4 animate-spin" />
+            <p className="text-sm font-semibold text-rose-400">Failed to load data</p>
+            <p className="text-xs text-rose-300 mt-1 text-center max-w-md px-6">{error}</p>
             <button onClick={() => fetchAllData()} className="btn-primary mt-4">
               Retry
             </button>

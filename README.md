@@ -73,7 +73,7 @@ climatecare-sentinel/
 ### 1. Clone & Install Dependencies
 ```bash
 # Clone the repository
-git clone https://github.com/abxdev12/climatecare-sentinel.git
+git clone https://github.com/maisamabbas0323/climatecare-sentinel.git
 cd climatecare-sentinel
 
 # Install node dependencies
